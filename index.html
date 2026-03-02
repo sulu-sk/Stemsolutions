@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Workspace в Казахстане | STEM Solutions</title>
+
+    <!-- Подключение шрифта Inter (похож на Google Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Подключение AOS (Анимации при скролле) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Подключение официальных иконок Google Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet" />
+
+    <!-- Настройка фирменных цветов Google и шрифта -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        google: {
+                            blue: '#4285F4',
+                            red: '#EA4335',
+                            yellow: '#FBBC05',
+                            green: '#34A853',
+                            gray: '#F8F9FA',
+                            dark: '#202124'
+                        },
+                        stem: {
+                            primary: '#1A73E8' // Корпоративный синий
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'google': '0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15)',
+                        'google-hover': '0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Дополнительные стили для плавности */
+        .g-gradient-text {
+            background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .google-border {
+            position: relative;
+        }
+
+        .google-border::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4285F4 25%, #EA4335 25%, #EA4335 50%, #FBBC05 50%, #FBBC05 75%, #34A853 75%);
+        }
+
+        /* Анимации для декоративных элементов */
+        @keyframes blob {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+        }
+
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float 3s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-google-dark bg-white antialiased overflow-x-hidden">
+
+    <!-- Навигация -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200 transition-all duration-300"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Логотип -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="text-2xl font-bold tracking-tight text-gray-900">
+                        STEM<span class="text-google-blue">Solutions</span>
+                    </div>
+                    <div class="h-6 w-px bg-gray-300 hidden sm:block"></div>
+                    <div class="text-sm text-gray-500 font-medium hidden sm:block leading-tight">
+                        Официальный партнер<br>Google Cloud
+                    </div>
+                </div>
+
+                <!-- Меню -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#features"
+                        class="text-gray-600 hover:text-google-blue font-medium transition-colors">Инструменты</a>
+                    <a href="#advantages"
+                        class="text-gray-600 hover:text-google-blue font-medium transition-colors">Почему мы</a>
+                    <a href="#pricing"
+                        class="text-gray-600 hover:text-google-blue font-medium transition-colors">Тарифы</a>
+                    <a href="#contact"
+                        class="bg-google-blue hover:bg-blue-600 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-sm hover:shadow-md">
+                        Связаться с нами
+                    </a>
+                </div>
+
+                <!-- Мобильное меню (кнопка) -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный экран (Hero) -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Декоративные фоновые элементы в стиле Google -->
+            <div class="absolute top-20 left-10 w-64 h-64 bg-google-blue/10 rounded-full blur-3xl animate-blob"></div>
+            <div
+                class="absolute top-40 right-10 w-72 h-72 bg-google-red/10 rounded-full blur-3xl animate-blob animation-delay-2000">
+            </div>
+            <div
+                class="absolute bottom-10 left-1/3 w-80 h-80 bg-google-yellow/10 rounded-full blur-3xl animate-blob animation-delay-4000">
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6" data-aos="fade-up"
+                data-aos-duration="1000">
+                Google Workspace<br>
+                <span class="text-google-blue">для вашего бизнеса</span>
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-10" data-aos="fade-up"
+                data-aos-delay="150" data-aos-duration="1000">
+                Официальные лицензии в Казахстане от STEM Solutions. <br class="hidden md:block">
+                Оплата в тенге, закрывающие документы и локальная поддержка.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="300"
+                data-aos-duration="1000">
+                <a href="#contact"
+                    class="bg-google-blue hover:bg-blue-600 text-white px-8 py-4 rounded-full font-medium text-lg transition-all shadow-google hover:shadow-google-hover hover:-translate-y-1 flex items-center justify-center gap-2">
+                    Получить консультацию
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+                <a href="#pricing"
+                    class="bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 px-8 py-4 rounded-full font-medium text-lg transition-all shadow-sm hover:shadow-md hover:-translate-y-1 flex items-center justify-center gap-2">
+                    Посмотреть тарифы
+                </a>
+            </div>
+
+            <!-- Иконки сервисов -->
+            <div class="mt-16 flex justify-center items-center gap-6 md:gap-12 flex-wrap opacity-90">
+                <div class="flex flex-col items-center gap-2 animate-float" data-aos="zoom-in" data-aos-delay="400">
+                    <div
+                        class="w-14 h-14 bg-white rounded-2xl shadow-md flex items-center justify-center transition-transform hover:scale-110 cursor-pointer">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_48dp.png" alt="Gmail"
+                            class="w-8 h-8">
+                    </div><span class="text-xs font-medium text-gray-500">Gmail</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 animate-float-delayed" data-aos="zoom-in"
+                    data-aos-delay="500">
+                    <div
+                        class="w-14 h-14 bg-white rounded-2xl shadow-md flex items-center justify-center transition-transform hover:scale-110 cursor-pointer">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/meet_2020q4_48dp.png" alt="Meet"
+                            class="w-8 h-8">
+                    </div><span class="text-xs font-medium text-gray-500">Meet</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 animate-float" data-aos="zoom-in" data-aos-delay="600">
+                    <div
+                        class="w-14 h-14 bg-white rounded-2xl shadow-md flex items-center justify-center transition-transform hover:scale-110 cursor-pointer">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png" alt="Drive"
+                            class="w-8 h-8">
+                    </div><span class="text-xs font-medium text-gray-500">Drive</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 animate-float-delayed" data-aos="zoom-in"
+                    data-aos-delay="700">
+                    <div
+                        class="w-14 h-14 bg-white rounded-2xl shadow-md flex items-center justify-center transition-transform hover:scale-110 cursor-pointer">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/docs_2020q4_48dp.png" alt="Docs"
+                            class="w-8 h-8">
+                    </div><span class="text-xs font-medium text-gray-500">Docs</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 animate-float" data-aos="zoom-in" data-aos-delay="800">
+                    <div
+                        class="w-14 h-14 bg-white rounded-2xl shadow-md flex items-center justify-center transition-transform hover:scale-110 cursor-pointer">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png"
+                            alt="Sheets" class="w-8 h-8">
+                    </div><span class="text-xs font-medium text-gray-500">Sheets</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества работы с нами (Реселлер) -->
+    <section id="advantages" class="py-20 bg-google-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Почему выбирают STEM Solutions?</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Ваш надежный проводник в экосистему Google Cloud в
+                    Республике Казахстан.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Карточка 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-google-hover hover:-translate-y-2 transition-all duration-300 google-border"
+                    data-aos="fade-up" data-aos-delay="0">
+                    <div
+                        class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 text-google-blue">
+                        <span class="material-symbols-outlined text-3xl">receipt_long</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Официальные документы</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Работаем по договору. Предоставляем ЭСФ, АВР и все необходимые закрывающие документы для
+                        бухгалтерии в РК. Оплата в тенге.
+                    </p>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-google-hover hover:-translate-y-2 transition-all duration-300 google-border"
+                    data-aos="fade-up" data-aos-delay="150">
+                    <div
+                        class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-6 text-google-green">
+                        <span class="material-symbols-outlined text-3xl">support_agent</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Локальная поддержка</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Техническая поддержка на русском и казахском языках. Оперативно решаем вопросы администрирования
+                        без необходимости писать в глобальный саппорт.
+                    </p>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-google-hover hover:-translate-y-2 transition-all duration-300 google-border"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-6 text-google-red">
+                        <span class="material-symbols-outlined text-3xl">sync_alt</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Бесшовная миграция</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Поможем перенести почту и файлы с других серверов (Exchange, Mail.ru, Яндекс) в Google Workspace
+                        без простоев в работе компании.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Инструменты (Фичи Google Workspace) -->
+    <section id="features" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Всё, что нужно для работы, в одном пакете</h2>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Google Workspace объединяет привычные инструменты совместной работы и корпоративного уровня
+                        безопасности.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4" data-aos="fade-up" data-aos-delay="100">
+                            <div
+                                class="mt-1 flex-shrink-0 w-12 h-12 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center transition-transform hover:scale-110">
+                                <img src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_48dp.png"
+                                    alt="Gmail" class="w-6 h-6">
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold">Корпоративная почта Gmail</h4>
+                                <p class="text-gray-600">Почта на вашем домене (имя@ваша-компания.kz) с защитой от спама
+                                    и фишинга на базе ИИ Google.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4" data-aos="fade-up" data-aos-delay="200">
+                            <div
+                                class="mt-1 flex-shrink-0 w-12 h-12 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center transition-transform hover:scale-110">
+                                <img src="https://www.gstatic.com/images/branding/product/1x/meet_2020q4_48dp.png"
+                                    alt="Meet" class="w-6 h-6">
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold">Видеовстречи Google Meet</h4>
+                                <p class="text-gray-600">Безопасные видеоконференции премиум-класса для вашей команды и
+                                    клиентов из любого браузера.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4" data-aos="fade-up" data-aos-delay="300">
+                            <div
+                                class="mt-1 flex-shrink-0 w-12 h-12 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center transition-transform hover:scale-110">
+                                <img src="https://www.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png"
+                                    alt="Drive" class="w-6 h-6">
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold">Google Диск</h4>
+                                <p class="text-gray-600">Облачное хранилище с гибкими настройками доступа и возможностью
+                                    совместного редактирования файлов в реальном времени.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-tr from-google-blue/20 to-google-green/20 rounded-3xl transform rotate-3 scale-105 transition-transform duration-700 hover:rotate-6">
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Команда работает в Google Workspace"
+                        class="relative rounded-3xl shadow-2xl object-cover h-[500px] w-full transition-transform duration-700 hover:scale-[1.02]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Тарифы -->
+    <section id="pricing" class="py-20 bg-google-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Популярные тарифы</h2>
+                <p class="text-xl text-gray-600">Подберем оптимальный план для вашей компании</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Тариф 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-google hover:-translate-y-2 transition-all duration-300 flex flex-col"
+                    data-aos="fade-up" data-aos-delay="0">
+                    <h3 class="text-2xl font-bold mb-2">Business Starter</h3>
+                    <p class="text-gray-500 mb-6">Для небольших команд</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">От 3 000</span>
+                        <span class="text-gray-500"> тг/мес</span><br>
+                        <span class="text-sm text-gray-400">за пользователя (ориентировочно)</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-green text-xl">check</span>
+                            <span>Корпоративная почта</span>
+                        </li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-green text-xl">check</span> <span>Встречи
+                                до 100 участников</span></li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-green text-xl">check</span> <span>30 ГБ на
+                                Диске</span></li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-green text-xl">check</span>
+                            <span>Стандартная поддержка</span>
+                        </li>
+                    </ul>
+                    <a href="#contact"
+                        class="w-full block text-center bg-white border-2 border-google-blue text-google-blue hover:bg-blue-50 hover:shadow-md font-bold py-3 rounded-full transition-all">Выбрать
+                        план</a>
+                </div>
+
+                <!-- Тариф 2 -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-google-blue shadow-google hover:shadow-google-hover flex flex-col relative transform md:-translate-y-4 hover:-translate-y-6 transition-all duration-300"
+                    data-aos="fade-up" data-aos-delay="150">
+                    <div
+                        class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-google-blue text-white px-4 py-1 rounded-full text-sm font-bold animate-pulse">
+                        Самый популярный</div>
+                    <h3 class="text-2xl font-bold mb-2">Business Standard</h3>
+                    <p class="text-gray-500 mb-6">Для растущего бизнеса</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">По запросу</span>
+                        <br>
+                        <span class="text-sm text-gray-400">Оставьте заявку для расчета</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-blue text-xl">check</span>
+                            <span>Корпоративная почта</span>
+                        </li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-blue text-xl">check</span> <span>Встречи до
+                                150 участников + запись</span></li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-blue text-xl">check</span> <span><strong>2
+                                    ТБ</strong> на Диске</span></li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-blue text-xl">check</span> <span>Общие
+                                диски для команды</span></li>
+                    </ul>
+                    <a href="#contact"
+                        class="w-full block text-center bg-google-blue hover:bg-blue-600 text-white font-bold py-3 rounded-full transition-all shadow-md hover:shadow-lg">Оставить
+                        заявку</a>
+                </div>
+
+                <!-- Тариф 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-google hover:-translate-y-2 transition-all duration-300 flex flex-col"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-2xl font-bold mb-2">Business Plus</h3>
+                    <p class="text-gray-500 mb-6">Расширенные функции безопасности</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">По запросу</span>
+                        <br>
+                        <span class="text-sm text-gray-400">Оставьте заявку для расчета</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-green text-xl">check</span> <span>Встречи
+                                до 500 участников</span></li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-green text-xl">check</span> <span><strong>5
+                                    ТБ</strong> на Диске</span></li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-green text-xl">check</span> <span>Сейф
+                                (сохранение данных)</span></li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-google-green text-xl">check</span>
+                            <span>Расширенное управление</span>
+                        </li>
+                    </ul>
+                    <a href="#contact"
+                        class="w-full block text-center bg-white border-2 border-google-blue text-google-blue hover:bg-blue-50 hover:shadow-md font-bold py-3 rounded-full transition-all">Выбрать
+                        план</a>
+                </div>
+            </div>
+            <p class="text-center text-sm text-gray-500 mt-8" data-aos="fade-in" data-aos-delay="400">*Цены могут
+                зависеть от курса валют. Точный расчет предоставляется по запросу.</p>
+        </div>
+    </section>
+
+    <!-- Контакты (Оставить заявку) -->
+    <section id="contact" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-blue-50 rounded-[3rem] p-8 md:p-16 relative overflow-hidden" data-aos="zoom-in-up">
+                <!-- Декор -->
+                <div
+                    class="absolute -top-24 -right-24 w-64 h-64 bg-google-yellow rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob">
+                </div>
+                <div
+                    class="absolute -bottom-24 -left-24 w-64 h-64 bg-google-blue rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000">
+                </div>
+
+                <div class="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right" data-aos-delay="200">
+                        <h2 class="text-3xl md:text-5xl font-bold mb-6">Готовы перевести компанию на новый уровень?</h2>
+                        <p class="text-lg text-gray-700 mb-8">
+                            Оставьте заявку, и наши специалисты STEM Solutions свяжутся с вами для бесплатной
+                            консультации, расчета стоимости и составления плана миграции на Google Workspace.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 text-gray-800 transition-transform hover:translate-x-2">
+                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm">
+                                    <span class="material-symbols-outlined text-google-red text-xl">location_on</span>
+                                </div>
+                                <span>Республика Казахстан, г. Алматы (или ваш город)</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-gray-800 transition-transform hover:translate-x-2">
+                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm">
+                                    <span class="material-symbols-outlined text-google-blue text-xl">mail</span>
+                                </div>
+                                <span>hello@stemsolutions.kz</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-gray-800 transition-transform hover:translate-x-2">
+                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm">
+                                    <span class="material-symbols-outlined text-google-green text-xl">language</span>
+                                </div>
+                                <span>www.stemsolutions.kz</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Форма -->
+                    <div class="bg-white p-8 rounded-3xl shadow-google transition-all hover:shadow-google-hover"
+                        data-aos="fade-left" data-aos-delay="300">
+                        <form
+                            onsubmit="event.preventDefault(); alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');">
+                            <div class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Имя</label>
+                                    <input type="text" required
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue focus:border-google-blue outline-none transition-all"
+                                        placeholder="Ваше имя">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Компания</label>
+                                    <input type="text"
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue focus:border-google-blue outline-none transition-all"
+                                        placeholder="Название компании">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Телефон или
+                                        Email</label>
+                                    <input type="text" required
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue focus:border-google-blue outline-none transition-all"
+                                        placeholder="Контакты для связи">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Количество
+                                        сотрудников</label>
+                                    <select
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue focus:border-google-blue outline-none transition-all bg-white">
+                                        <option>1-10</option>
+                                        <option>11-50</option>
+                                        <option>51-200</option>
+                                        <option>200+</option>
+                                    </select>
+                                </div>
+                                <button type="submit"
+                                    class="w-full bg-google-blue hover:bg-blue-600 text-white font-bold py-4 rounded-xl transition-all shadow-md hover:shadow-lg mt-4">
+                                    Получить консультацию
+                                </button>
+                                <p class="text-xs text-gray-500 text-center mt-4">
+                                    Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности.
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал (Footer) -->
+    <footer class="bg-gray-50 border-t border-gray-200 pt-16 pb-8" data-aos="fade-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <div class="text-2xl font-bold tracking-tight text-gray-900 mb-4">
+                        STEM<span class="text-google-blue">Solutions</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 max-w-sm">
+                        Официальный реселлер Google Workspace в Казахстане. Помогаем бизнесу работать эффективнее с
+                        помощью облачных технологий.
+                    </p>
+                    <div
+                        class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-gray-200 text-sm font-medium text-gray-700">
+                        <span class="material-symbols-outlined text-google-green text-lg">verified_user</span> Google
+                        Cloud Partner
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Навигация</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#features"
+                                class="text-gray-600 hover:text-google-blue transition-colors">Инструменты</a></li>
+                        <li><a href="#advantages"
+                                class="text-gray-600 hover:text-google-blue transition-colors">Преимущества</a></li>
+                        <li><a href="#pricing" class="text-gray-600 hover:text-google-blue transition-colors">Тарифы</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Документы</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-google-blue transition-colors">Политика
+                                конфиденциальности</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-google-blue transition-colors">Пользовательское
+                                соглашение</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2024 STEM Solutions. Все права защищены. <br class="md:hidden"> Google, Google Workspace и
+                    связанные с ними знаки являются товарными знаками Google LLC.
+                </p>
+                <div class="flex gap-4 text-gray-400">
+                    <!-- Заглушки для соцсетей (чистые SVG вместо сторонних скриптов) -->
+                    <a href="#" class="hover:text-google-blue hover:-translate-y-1 transition-all">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="hover:text-google-blue hover:-translate-y-1 transition-all">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path
+                                d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Простой скрипт для эффекта тени у шапки при скролле -->
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+
+    <!-- Подключение и инициализация AOS (Анимации при скролле) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true, // Анимация проигрывается только один раз при скролле
+            offset: 50, // Смещение в пикселях для старта анимации
+            duration: 800, // Длительность анимации
+            easing: 'ease-out-cubic', // Плавность
+        });
+    </script>
+</body>
+
+</html>
